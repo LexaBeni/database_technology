@@ -1,0 +1,2 @@
+select m.movie_id, m.title, m.release_year, coalesce(string_agg(g.genre_name, ',' order by g.genre_name), 'Unknown')
+    from {{ ref('stg_movies') }} m left join {{ ref('stg_genres_movies') }} gm on m.movie_id = gm.movie_id left join {{ ref('stg_genres') }} g on gm.genre_id = g.genre_id group by m.movie_id, m.title, m.release_year order by m.movie_id

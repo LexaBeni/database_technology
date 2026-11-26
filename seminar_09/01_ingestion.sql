@@ -1,4 +1,4 @@
--- Active: 1790175047279@@127.0.0.1@5432@movielens_elt
+-- Active: 1790175047279@@127.0.0.1@5432@movielens_dbt
 
 --create database movielens_elt;
 \set ON_ERROR_STOP on
