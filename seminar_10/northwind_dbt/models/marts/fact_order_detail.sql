@@ -1,5 +1,5 @@
 select row_number() over(order by sod.orderdetail_id) as orderdetail_key,
-so.order_id, quantity, price, quantity * price, customer_key, product_key, employee_key, shipper_key, date_key, time_key
+so.order_id, quantity, price, quantity * price as line_amount, customer_key, product_key, employee_key, shipper_key, date_key, time_key
 from {{ ref('stg_order_details')}} as sod
 join {{ ref("stg_orders" )}} as so on sod.order_id = so.order_id
 join {{ ref("stg_products") }} sp on sod.product_id = sp.product_id
