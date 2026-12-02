@@ -4,4 +4,4 @@ from {{ ref('fact_order_detail') }} od
 join {{ ref('dim_date') }} dd on od.date_key = dd.date_key
 join {{ ref("sdim_month") }} sm
 on dd.month_key = sm.month_key
-group by sm.month_name, dd.year
+group by sm.month_name, dd.year order by sales desc
