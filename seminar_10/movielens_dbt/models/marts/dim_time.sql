@@ -12,5 +12,5 @@ with times as
         when extract(hour from t) between 12 and 16 then 'Afternoon'
         when extract(hour from t) between 17 and 21 then 'Evening'
         else 'Night'
-    end
+    end as part_of_day
     from times order by t

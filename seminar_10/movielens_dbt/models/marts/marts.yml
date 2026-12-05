@@ -1,0 +1,62 @@
+models:
+  - name: dim_user
+    columns:
+      - name: user_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fact_rating
+    columns:
+      - name: rating_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: user_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_user')
+                field: user_id
+
+      - name: movie_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_movie')
+                field: movie_id
+
+      - name: rated_date
+        data_tests:
+          - not_null
+      - name: rated_time
+        data_tests:
+          - not_null
+  - name: dim_movie
+    columns:
+      - name: movie_id
+        data_tests:
+          - not_null
+          - unique
+      - name: title
+        data_tests:
+          - not_null
+  - name: dim_time
+    columns:
+      - name: rated_time
+        data_tests:
+          - not_null
+      - name: part_of_day
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["Morning", "Evening", "Afternoon", "Night"]
+  - name: dim_date
+    columns:
+      - name: rated_date
+        data_tests:
+          - not_null
