@@ -8,3 +8,4 @@ on ci.country_key = co.country_key
 join {{ ref("fact_order_detail") }} od
 on od.customer_key = cu.customer_key
 group by country, city order by total_sales desc
+limit 10

@@ -242,3 +242,5 @@ Untitled.ipynb
 *.tfvars.json
 crash.log
 crash.*.log
+
+*.zip
