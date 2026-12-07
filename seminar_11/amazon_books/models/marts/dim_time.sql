@@ -3,7 +3,7 @@ with times as
     generate_series('2000-01-01 00:00:00'::timestamp, '2000-01-01 23:59:59'::timestamp, interval '1 second') as g(t))
 
 select
-    row_number() over() as time_key,
+    row_number() over(order by t:time) as time_key,
     t::time as rated_time,
     extract(hour from t)::int as hour,
     extract(minute from t)::int as minute,

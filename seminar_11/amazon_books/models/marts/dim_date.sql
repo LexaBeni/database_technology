@@ -7,7 +7,7 @@ with calendar as (
     ) as g(d))
 
 select
-    row_number() over() as date_key,
+    row_number() over(order by d::date) as date_key,
     d::date as rated_date,
     extract(day from d)::int as day,
     extract(month from d)::int as month,
