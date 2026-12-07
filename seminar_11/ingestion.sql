@@ -51,7 +51,7 @@ bronze.ratings;
 \copy bronze.occupations from 'amazonbooks/occupations.csv' with (format csv, header true);
 \copy bronze.education_levels from 'amazonbooks/education_levels.csv' with (format csv, header true);
 \copy bronze.books from 'amazonbooks/books.csv' with (format csv, header true);
-\copy bronze.ratings from 'amazonbooks/ratings.csv' with (format csv, header true);
+\copy bronze.ratings (isbn, user_id, rating, timestamp) from 'amazonbooks/ratings.csv' with (format csv, header true);
 
 commit;
 
