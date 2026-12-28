@@ -244,3 +244,9 @@ crash.log
 crash.*.log
 
 *.zip
+
+target/
+dbt_packages/
+logs/
+.venv/
+profiles.yml
